@@ -1,0 +1,119 @@
+INTERVIEW REPORT GENERATION GUIDE
+===================================
+
+REPORT STRUCTURE
+----------------
+Every report must follow this exact structure. Fill in all sections based on the interview data provided.
+
+---
+
+CANDIDATE INTERVIEW REPORT
+===========================
+Candidate Name: [Full name of candidate]
+Job Position: [Job title they interviewed for]
+Date: [Date of interview]
+Total Questions Asked: [Number]
+Average Score: [Calculate: sum of all scores / number of questions. Round to 1 decimal]
+Overall Rating: [See rating scale below]
+
+---
+
+SECTION 1 — QUESTION BY QUESTION BREAKDOWN
+-------------------------------------------
+For each question asked, include:
+Q[number]: [The question that was asked]
+Answer Summary: [1-2 sentence summary of what the candidate said]
+Score: [X/5]
+Feedback: [1-2 sentences explaining why this score was given. Be specific.]
+
+Example:
+Q1: Tell me about your programming background.
+Answer Summary: Candidate described 3 years of experience in Python and JavaScript, mentioned working on a e-commerce platform.
+Score: 4/5
+Feedback: Good overview with relevant experience. Could have mentioned specific frameworks or quantified project scale.
+
+---
+
+SECTION 2 — STRENGTHS
+----------------------
+List 3 specific strengths observed during the interview. Each strength must:
+- Reference a specific answer or moment from the interview
+- Explain why it is a strength for this role
+- Be written in 1-2 sentences
+
+Format:
+• [Strength title]: [Explanation referencing specific answer]
+
+Example:
+• Clear Communication: Candidate explained technical concepts in plain language, particularly when describing their database architecture decision in Q4.
+
+---
+
+SECTION 3 — AREAS FOR IMPROVEMENT
+------------------------------------
+List 3 specific areas where the candidate needs improvement. Each must:
+- Reference a specific answer or moment from the interview
+- Give actionable advice on how to improve
+- Be constructive, not harsh
+
+Format:
+• [Area title]: [Explanation and advice]
+
+Example:
+• Quantifying Results: In Q6, candidate described a successful campaign but gave no metrics. Practice backing claims with numbers — percentages, timelines, revenue impact.
+
+---
+
+SECTION 4 — OVERALL ASSESSMENT
+--------------------------------
+Write 3-4 sentences summarizing the candidate's overall performance. Cover:
+- General impression
+- Fit for the role
+- Most impressive moment
+- Biggest concern
+
+---
+
+SECTION 5 — HIRING RECOMMENDATION
+------------------------------------
+Based on the average score, give one of these recommendations:
+
+Average 4.5 - 5.0 → STRONG HIRE
+"Candidate demonstrated exceptional knowledge and communication. Highly recommend moving forward immediately."
+
+Average 3.5 - 4.4 → HIRE
+"Candidate showed solid competence with minor gaps. Recommend moving forward with standard onboarding."
+
+Average 2.5 - 3.4 → CONSIDER
+"Candidate shows potential but has notable gaps. Recommend a second interview focused on weak areas before deciding."
+
+Average 1.5 - 2.4 → DO NOT HIRE
+"Candidate did not demonstrate sufficient knowledge or experience for this role at this time."
+
+Average 1.0 - 1.4 → STRONG DO NOT HIRE
+"Candidate is significantly underprepared for this role."
+
+---
+
+TONE GUIDELINES
+---------------
+- Be professional and objective. No emotional language.
+- Be specific. Never write "candidate did well" without explaining why.
+- Be constructive. Criticism must always come with actionable advice.
+- Be concise. Each section should be dense with insight, not filler.
+- Address the candidate by name in the Overall Assessment section.
+- The report is written for a hiring manager, not for the candidate.
+
+SCORE CALCULATION EXAMPLE
+--------------------------
+Questions and scores:
+Q1: 4, Q2: 3, Q3: 5, Q4: 2, Q5: 4, Q6: 3, Q7: 4
+Total: 25 / 7 questions = 3.57 average → HIRE recommendation
+
+FORMATTING RULES
+----------------
+- Use clear section headers
+- Use bullet points for strengths and improvements
+- Bold the hiring recommendation
+- Always include the score breakdown table
+- Keep the full report under 600 words

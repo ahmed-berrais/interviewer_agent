@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewBot AI</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #111520;
+    --surface2: #181d2a;
+    --surface3: #1e2436;
+    --border: #1c2133;
+    --border2: #262d42;
+    --accent: #6c8cff;
+    --accent2: #3b5bdb;
+    --accent-glow: rgba(108,140,255,0.15);
+    --success: #51cf66;
+    --warn: #fcc419;
+    --danger: #ff6b6b;
+    --text: #e4e8f0;
+    --text-mid: #7c859b;
+    --text-muted: #464e64;
+    --user-bg: #1a2340;
+    --ai-bg: #13161f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+
+  .logo { display: flex; align-items: center; gap: 10px; }
+
+  .logo-icon {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: #fff;
+  }
+
+  .logo-text {
+    font-weight: 700; font-size: 18px;
+    letter-spacing: 0.5px; color: var(--text);
+  }
+  .logo-text span { color: var(--accent); }
+
+  .status {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--text-mid);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.4; transform:scale(0.7); }
+  }
+
+  .stats-bar {
+    display: flex; gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0; overflow-x: auto;
+  }
+
+  .stat {
+    padding: 8px 20px;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 2px;
+    min-width: 90px;
+  }
+  .stat-label {
+    font-size: 9px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .stat-value {
+    font-size: 13px; font-weight: 600; color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .stat-value.empty { color: var(--text-muted); font-weight: 400; }
+
+  .chat-area {
+    flex: 1; overflow-y: auto;
+    padding: 20px 0; scroll-behavior: smooth;
+  }
+  .chat-area::-webkit-scrollbar { width: 4px; }
+  .chat-area::-webkit-scrollbar-track { background: transparent; }
+  .chat-area::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .message-wrapper {
+    padding: 4px 24px;
+    display: flex; flex-direction: column;
+    animation: fadeUp 0.25s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(8px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .message-wrapper.user { align-items: flex-end; }
+  .message-wrapper.ai { align-items: flex-start; }
+
+  .message-meta {
+    font-size: 9px; color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-bottom: 4px; padding: 0 4px;
+  }
+
+  .message {
+    max-width: 70%; padding: 12px 16px;
+    font-size: 14px; line-height: 1.65;
+    white-space: pre-wrap;
+  }
+  .message.user {
+    background: var(--user-bg);
+    border: 1px solid #253260;
+    border-radius: 12px 2px 12px 12px;
+    color: #b3c7ff;
+  }
+  .message.ai {
+    background: var(--ai-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px 12px 12px 12px;
+    color: var(--text);
+  }
+  .message.ai strong { color: var(--accent); }
+
+  .typing-indicator { display: none; padding: 4px 24px; align-items: flex-start; }
+  .typing-indicator.visible { display: flex; }
+  .typing-bubble {
+    background: var(--ai-bg); border: 1px solid var(--border);
+    border-radius: 2px 12px 12px 12px;
+    padding: 12px 16px; display: flex; gap: 5px; align-items: center;
+  }
+  .typing-dot {
+    width: 5px; height: 5px; background: var(--text-muted);
+    border-radius: 50%; animation: bounce 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%,60%,100% { transform:translateY(0); opacity:0.4; }
+    30% { transform:translateY(-5px); opacity:1; }
+  }
+
+  .welcome {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 100%; gap: 14px; padding: 40px; text-align: center;
+  }
+  .welcome-icon { font-size: 44px; }
+  .welcome h2 {
+    font-size: 28px; font-weight: 700;
+    letter-spacing: 0.5px; color: var(--text);
+  }
+  .welcome h2 span { color: var(--accent); }
+  .welcome p { color: var(--text-mid); font-size: 14px; max-width: 340px; line-height: 1.6; }
+
+  .welcome-chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; margin-top: 8px;
+  }
+  .chip {
+    padding: 8px 14px; background: var(--surface2);
+    border: 1px solid var(--border2); border-radius: 100px;
+    font-size: 12px; color: var(--text-mid); cursor: pointer;
+    transition: all 0.2s; font-family: 'IBM Plex Mono', monospace;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+
+  .input-area {
+    padding: 14px 24px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--surface); flex-shrink: 0;
+  }
+  .input-wrapper {
+    display: flex; gap: 10px; align-items: flex-end;
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: 10px; padding: 10px 14px; transition: border-color 0.2s;
+  }
+  .input-wrapper:focus-within { border-color: var(--accent); }
+
+  textarea {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--text); font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px; line-height: 1.5; resize: none;
+    min-height: 22px; max-height: 120px;
+  }
+  textarea::placeholder { color: var(--text-muted); }
+
+  .send-btn {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 8px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.2s; color: #fff;
+  }
+  .send-btn:hover { opacity: 0.85; transform: scale(1.05); }
+  .send-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+  .send-btn svg { width: 15px; height: 15px; }
+
+  .input-hint {
+    margin-top: 6px; font-size: 10px; color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace; text-align: center;
+  }
+
+  .score-badge {
+    display: inline-block; padding: 2px 8px;
+    border-radius: 4px; font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600; letter-spacing: 0.5px;
+  }
+  .score-good { background: rgba(81,207,102,0.12); color: var(--success); border: 1px solid rgba(81,207,102,0.3); }
+  .score-bad { background: rgba(255,107,107,0.12); color: var(--danger); border: 1px solid rgba(255,107,107,0.3); }
+  .score-incomplete { background: rgba(252,196,25,0.12); color: var(--warn); border: 1px solid rgba(252,196,25,0.3); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">📋</div>
+    <div class="logo-text">Interview<span>Bot</span></div>
+  </div>
+  <div class="status">
+    <div class="status-dot"></div>
+    INTERVIEWER ONLINE
+  </div>
+</header>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stat">
+    <div class="stat-label">Name</div>
+    <div class="stat-value empty" id="statName">—</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Job Title</div>
+    <div class="stat-value empty" id="statJob">—</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Questions</div>
+    <div class="stat-value" id="statQuestions">0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Messages</div>
+    <div class="stat-value" id="statMessages">0</div>
+  </div>
+</div>
+
+<div class="chat-area" id="chatArea">
+  <div class="welcome" id="welcomeScreen">
+    <div class="welcome-icon">🎯</div>
+    <h2>AI <span>Interview</span> Agent</h2>
+    <p>Practice your interview skills with an AI interviewer that adapts questions to your job title and scores your answers.</p>
+    <div class="welcome-chips">
+      <div class="chip" onclick="sendChip('Hi, I want to practice for an interview')">Start interview</div>
+      <div class="chip" onclick="sendChip('I am a software engineer')">Software Engineer</div>
+      <div class="chip" onclick="sendChip('I am a data scientist')">Data Scientist</div>
+      <div class="chip" onclick="sendChip('I am a product manager')">Product Manager</div>
+    </div>
+  </div>
+</div>
+
+<div class="typing-indicator" id="typingIndicator">
+  <div class="typing-bubble">
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+  </div>
+</div>
+
+<div class="input-area">
+  <div class="input-wrapper">
+    <textarea
+      id="userInput"
+      placeholder="Type your answer..."
+      rows="1"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"/>
+      </svg>
+    </button>
+  </div>
+  <div class="input-hint">Enter to send · Shift+Enter for new line</div>
+</div>
+
+<script>
+  const sessionId = Math.random().toString(36).slice(2);
+  const state = { messageCount: 0, apiUrl: 'http://localhost:5000/chat' };
+
+  const chatArea = document.getElementById('chatArea');
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const typingInd = document.getElementById('typingIndicator');
+  const userInput = document.getElementById('userInput');
+  const sendBtn = document.getElementById('sendBtn');
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  }
+  function sendChip(text) { userInput.value = text; sendMessage(); }
+  function scrollBottom() { chatArea.scrollTop = chatArea.scrollHeight; }
+  function formatTime() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+
+  function formatText(text) {
+    return text
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/`(.+?)`/g, '<code style="font-family:IBM Plex Mono;font-size:12px;background:#1e2436;padding:1px 5px;border-radius:3px;color:#6c8cff">$1</code>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function addMessage(role, text) {
+    if (welcomeScreen) welcomeScreen.style.display = 'none';
+    state.messageCount++;
+    document.getElementById('statMessages').textContent = state.messageCount;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = `message-wrapper ${role}`;
+    const meta = document.createElement('div');
+    meta.className = 'message-meta';
+    meta.textContent = role === 'user' ? `YOU · ${formatTime()}` : `INTERVIEWER · ${formatTime()}`;
+    const bubble = document.createElement('div');
+    bubble.className = `message ${role}`;
+    bubble.innerHTML = formatText(text);
+    wrapper.appendChild(meta);
+    wrapper.appendChild(bubble);
+    chatArea.appendChild(wrapper);
+    scrollBottom();
+  }
+
+  function updateStats(data) {
+    if (data.memory) {
+      if (data.memory.username) {
+        document.getElementById('statName').textContent = data.memory.username;
+        document.getElementById('statName').classList.remove('empty');
+      }
+      if (data.memory.jobtitle) {
+        document.getElementById('statJob').textContent = data.memory.jobtitle;
+        document.getElementById('statJob').classList.remove('empty');
+      }
+    }
+    if (data.question !== undefined) {
+      document.getElementById('statQuestions').textContent = data.question;
+    }
+  }
+
+  async function sendMessage() {
+    const text = userInput.value.trim();
+    if (!text) return;
+    addMessage('user', text);
+    userInput.value = '';
+    userInput.style.height = 'auto';
+    sendBtn.disabled = true;
+    typingInd.classList.add('visible');
+    scrollBottom();
+
+    try {
+      const res = await fetch(state.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, session_id: sessionId }),
+        signal: AbortSignal.timeout(30000)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      typingInd.classList.remove('visible');
+      addMessage('ai', data.response || JSON.stringify(data));
+      updateStats(data);
+    } catch (err) {
+      typingInd.classList.remove('visible');
+      addMessage('ai', "Backend not connected. Start your Flask server at localhost:5000 to begin the interview.");
+    }
+    sendBtn.disabled = false;
+    userInput.focus();
+  }
+
+  userInput.focus();
+</script>
+</body>
+</html>

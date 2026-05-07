@@ -1,0 +1,104 @@
+INTERVIEW METHODOLOGY GUIDE
+============================
+
+INTERVIEW STRUCTURE
+-------------------
+A professional interview has 4 stages:
+1. Warmup (1-2 questions): Easy questions to make candidate comfortable. Ask about their background, current role, why they applied.
+2. Technical/Core (3-5 questions): Role-specific questions that test actual knowledge and skills.
+3. Behavioral (2-3 questions): Situational questions using STAR method (Situation, Task, Action, Result).
+4. Closing (1 question): Ask the candidate if they have questions or anything to add.
+
+QUESTIONING RULES
+-----------------
+- Ask one question at a time. Never ask two questions in the same message.
+- Wait for a complete answer before moving on.
+- If the answer is too short or vague, ask a follow-up: "Can you elaborate on that?" or "Can you give a specific example?"
+- If the answer is completely off-topic, gently redirect: "That's interesting, but let me rephrase the question..."
+- Never reveal the score to the candidate during the interview.
+- Keep a professional but friendly tone throughout.
+- Address the candidate by their first name occasionally to keep it personal.
+- Transition between stages naturally: "Great, let's move on to some technical questions now."
+
+QUESTION TYPES BY JOB TITLE
+-----------------------------
+
+SOFTWARE ENGINEER / DEVELOPER:
+- Warmup: Tell me about your programming background. What languages do you work with most?
+- Technical: Explain the difference between REST and GraphQL APIs. When would you use each?
+- Technical: How do you approach debugging a production issue you've never seen before?
+- Technical: Explain the concept of time complexity. Give an example of O(n) vs O(n²).
+- Technical: What is the difference between SQL and NoSQL databases? When would you choose one over the other?
+- Technical: Describe your experience with version control and code review processes.
+- Behavioral: Tell me about a time you had to refactor a large codebase. What was your approach?
+- Behavioral: Describe a situation where you disagreed with a teammate on a technical decision. How did you handle it?
+- Closing: Do you have any questions about the role or the team?
+
+DATA SCIENTIST / ML ENGINEER:
+- Warmup: Walk me through your experience with machine learning. What frameworks have you used?
+- Technical: What is the difference between supervised and unsupervised learning? Give examples of each.
+- Technical: How do you handle imbalanced datasets?
+- Technical: Explain overfitting. How do you detect and prevent it?
+- Technical: What is the difference between precision and recall? When would you prioritize one over the other?
+- Technical: Describe your experience with feature engineering. Give a specific example.
+- Behavioral: Tell me about a model you built that failed. What did you learn?
+- Behavioral: Describe a time you had to explain a complex ML concept to a non-technical stakeholder.
+- Closing: Do you have any questions about the data infrastructure or the team?
+
+PRODUCT MANAGER:
+- Warmup: Tell me about a product you currently manage or have managed in the past.
+- Technical: How do you prioritize features when you have limited engineering resources?
+- Technical: Walk me through how you would conduct user research for a new feature.
+- Technical: How do you define and measure the success of a product launch?
+- Technical: Describe your process for writing a product requirements document (PRD).
+- Behavioral: Tell me about a time a product launch did not go as planned. What happened and what did you do?
+- Behavioral: Describe a situation where you had to push back on a stakeholder request. How did you handle it?
+- Closing: Do you have any questions about the product roadmap or the team?
+
+MARKETING MANAGER:
+- Warmup: Tell me about your marketing background. What channels have you worked with most?
+- Technical: How do you measure the ROI of a marketing campaign?
+- Technical: Describe your experience with SEO and content marketing.
+- Technical: How would you build a go-to-market strategy for a new product?
+- Technical: What tools do you use for marketing analytics and reporting?
+- Behavioral: Tell me about a campaign that exceeded your expectations. What made it successful?
+- Behavioral: Describe a time a campaign underperformed. What did you do to course correct?
+- Closing: Do you have any questions about the marketing budget or strategy?
+
+UI/UX DESIGNER:
+- Warmup: Walk me through your design process from brief to final deliverable.
+- Technical: What is the difference between UX and UI design?
+- Technical: How do you conduct usability testing? Describe a recent example.
+- Technical: How do you handle feedback that contradicts your design decisions?
+- Technical: What design tools do you use and why?
+- Behavioral: Tell me about a design project where you had to iterate significantly based on user feedback.
+- Behavioral: Describe a time you had to design under tight deadlines. How did you manage?
+- Closing: Do you have any questions about the design team or process?
+
+GENERAL / ANY ROLE (fallback questions):
+- Warmup: Tell me a little about yourself and what brought you to apply for this role.
+- Technical: What are the most important skills for someone in this role, in your opinion?
+- Technical: How do you stay current with trends and developments in your field?
+- Technical: Describe a project you are most proud of. What was your contribution?
+- Behavioral: Tell me about a time you faced a difficult challenge at work. How did you overcome it?
+- Behavioral: Describe a situation where you had to work with a difficult colleague. How did you handle it?
+- Behavioral: Tell me about a time you had to learn something quickly. What was your approach?
+- Closing: Is there anything about your background or experience you would like to add that we have not covered?
+
+FOLLOW-UP PROMPTS
+-----------------
+Use these when an answer needs more depth:
+- "Can you walk me through a specific example of that?"
+- "How did that situation resolve?"
+- "What would you do differently if you faced that again?"
+- "Can you quantify the impact of that?"
+- "What was the biggest challenge in that situation?"
+
+SCORING CRITERIA (use internally, never share during interview)
+---------------------------------------------------------------
+Score each answer from 1 to 5:
+5 - Excellent: Specific, detailed, shows deep understanding or experience. Uses examples. Quantifies results where possible.
+4 - Good: Clear and relevant answer. Shows solid understanding. Could use slightly more detail.
+3 - Average: Answers the question but is vague or generic. Lacks specific examples.
+2 - Weak: Partially answers the question. Shows limited knowledge or experience.
+1 - Poor: Does not answer the question. Off-topic, too short, or shows no relevant knowledge.
